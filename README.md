@@ -1,43 +1,46 @@
 # waqqad-agent-skills
 
-Central, lightweight Agent Skills hub for **Antigravity**, **Gemini CLI**, and **OpenCode**.
+**العربية** | [English](./README.en.md)
 
-Any AI coding agent can read [`SETUP.md`](./SETUP.md) and install the exact skill profile for the current machine without pulling heavy dependencies onto low-RAM hardware.
+مستودع مركزي وخفيف لإدارة مهارات وكلاء البرمجة بالذكاء الاصطناعي (**Antigravity** و **Gemini CLI** و **OpenCode**).
 
-## Design Principles
+يمكن لأي وكيل ذكاء اصطناعي قراءة ملف [`SETUP.md`](./SETUP.md) وتثبيت ملف المهارات المناسب للجهاز الحالي بدقة، دون سحب حزم أو محركات ثقيلة على الأجهزة محدودة الذاكرة.
 
-- **Upstream-first (no stale copies):** Third-party `SKILL.md` files are never vendored into this repository. Only upstream install commands and profile manifests live here.
-- **Hardware-aware profiles:** Local machines (e.g. Linux Mint XFCE, 4 GB RAM, 30 GB partition) stay lean. Heavy rendering and typesetting stacks (Remotion, headless Chromium, Manim, TeXLive) are isolated strictly to `cloud-lab`.
-- **Personal skills separated:** Custom, first-party skills (such as `maqama-video` and future Arabic RTL localization skills) live under [`custom-skills/`](./custom-skills/).
+## مبادئ التصميم
 
-## Profiles
+- **التثبيت من المصدر الأصلي (دون نسخ قديمة):** لا تُنسخ ملفات `SKILL.md` الخارجية داخل هذا المستودع؛ يقتصر المستودع على أوامر التثبيت من المصادر الأصلية وملفات تعريف البيئات.
+- **ملفات تعريف واعية بموارد الجهاز:** تبقى الأجهزة المحلية (مثل Linux Mint XFCE بذاكرة 4 GB RAM وقسم 30 GB) خفيفة، بينما تُحصر أدوات التصيير والإخراج الثقيلة (Remotion و headless Chromium و Manim و TeXLive) في ملف `cloud-lab` فقط.
+- **فصل المهارات الشخصية:** تُحفظ المهارات الخاصة والمطوّرة شخصياً (مثل `maqama-video` ومهارات العربية و RTL مستقبلاً) داخل مجلد [`custom-skills/`](./custom-skills/).
 
-| Profile | Target Environment | Scope |
+## ملفات التعريف (Profiles)
+
+| الملف | البيئة المستهدفة | النطاق |
 | :--- | :--- | :--- |
-| `mobile` | Android / Termux / OpenCode / Antigravity | Core engineering workflows & lightweight UI skills |
-| `desktop-linux` | Linux Mint / Windows 10 (Antigravity & OpenCode) | Everything in `mobile` + UI anti-slop audit, web design guidelines & lightweight `ffmpeg` skill |
-| `cloud-lab` | GitHub Actions & Google Colab | Project-local (`.agents/skills/`) video, animation & rendering skills |
+| `mobile` | Android / Termux / OpenCode / Antigravity | سير العمل الهندسي الأساسي ومهارات واجهات خفيفة |
+| `desktop-linux` | Linux Mint / Windows 10 (Antigravity و OpenCode) | كل ما في `mobile` + فحص جودة الواجهات (anti-slop) وإرشادات تصميم الويب ومهارة `ffmpeg` الخفيفة |
+| `cloud-lab` | GitHub Actions و Google Colab | مهارات الفيديو والرسوم والتصيير محلياً داخل المشروع (`.agents/skills/`) |
 
-## Quick Start
+## البدء السريع
 
-### Option 1: Let your AI agent read `SETUP.md`
-Point Antigravity, Gemini CLI, or OpenCode at [`SETUP.md`](./SETUP.md) and ask it to apply your target profile (`mobile`, `desktop-linux`, or `cloud-lab`).
+### الخيار الأول: توجيه وكيل الذكاء الاصطناعي إلى `SETUP.md`
+وجّه **Antigravity** أو **Gemini CLI** أو **OpenCode** لقراءة [`SETUP.md`](./SETUP.md) واطلب منه تطبيق الملف المناسب (`mobile` أو `desktop-linux` أو `cloud-lab`).
 
-### Option 2: Run the installer script
+### الخيار الثاني: تشغيل سكربت التثبيت
 ```bash
 chmod +x install.sh
 ./install.sh --profile desktop-linux
 ```
 
-Run `./install.sh --help` for interactive mode and `--dry-run` options.
+شغّل `./install.sh --help` لعرض الوضع التفاعلي وخيار المعاينة `--dry-run`.
 
-## Repository Layout
+## هيكل المستودع
 
 ```text
 waqqad-agent-skills/
-├── README.md              # Overview and quick start
-├── SETUP.md               # Agent-readable profile manifest & installation rules
-├── install.sh             # Interactive installer supporting --profile
-└── custom-skills/         # Personal skills (e.g. maqama-video, Arabic RTL skills)
+├── README.md              # نظرة عامة ودليل البدء السريع (بالعربية)
+├── README.en.md           # نظرة عامة ودليل البدء السريع (بالإنجليزية)
+├── SETUP.md               # دليل مقروء للوكلاء يضم ملفات التعريف وقواعد التثبيت
+├── install.sh             # سكربت تثبيت تفاعلي يدعم --profile
+└── custom-skills/         # المهارات الشخصية (مثل maqama-video ومهارات العربية/RTL)
     └── .gitkeep
 ```
